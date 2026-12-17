@@ -29,6 +29,16 @@ describe('CIcon', () => {
     expect(container.find('svg title').exists()).toBe(false)
   })
 
+  it('renders no text in the svg for an icon missing from icons', () => {
+    const container = mount(CIcon, { props: { icon: 'cil-missing' }, global: { provide: { icons: {} } } })
+    expect(container.find('svg').element.innerHTML).toBe('')
+  })
+
+  it('renders no text in the svg without an icon', () => {
+    const container = mount(CIcon)
+    expect(container.find('svg').element.innerHTML).toBe('')
+  })
+
   it('renders the title in the svg', () => {
     const container = mount(CIcon, {
       props: { icon: ['64 64', '<path d="M0 0h64v64H0z"></path>'], title: 'Flag' },
