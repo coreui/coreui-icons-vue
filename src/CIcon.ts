@@ -115,7 +115,7 @@ const CIcon = defineComponent({
         ? _icon.value
         : typeof _icon.value === 'string' && iconName.value && icons[iconName.value]
           ? icons[iconName.value]
-          : 'undefined',
+          : '',
     )
 
     const iconCode = computed(() =>
