@@ -75,5 +75,5 @@ import * as icon from '@coreui/icons';
 | height | `number` | The height attribute defines the vertical length of an icon. |
 | size | `sm` \| `md` \|`lg` \| `xl` \| `xxl` \| `3xl` \| `4xl` \| `5xl` \| `6xl` \| `7xl` \| `8xl` \| `9xl` | Size of the icon. |
 | use | `string` | If defined component will be rendered using `use` tag. |
-| title | `string` | Title tag content. |
+| title | `string` | Title tag content, also set as the svg's `aria-label`. An icon without a `title`, `aria-label` or `aria-labelledby` is hidden from assistive technologies with `aria-hidden="true"`; an `aria-hidden` you pass overrides it. |
 | width | `number` | The width attribute defines the horizontal length of an icon. |
