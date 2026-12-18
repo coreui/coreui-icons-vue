@@ -108,7 +108,14 @@ const CIcon = defineComponent({
         : '',
     )
 
-    const titleCode = props.title ? `<title>${props.title}</title>` : ''
+    const titleCode = computed(() =>
+      props.title
+        ? `<title>${props.title.replace(/[&<]/g, (character) => `&#${character.charCodeAt(0)};`)}</title>`
+        : '',
+    )
+
+    const ariaHidden = () =>
+      props.title || attrs['aria-label'] || attrs['aria-labelledby'] ? undefined : 'true'
 
     const code = computed(() =>
       Array.isArray(_icon.value)
@@ -140,19 +147,25 @@ const CIcon = defineComponent({
         ? h(
             'svg',
             {
+              'aria-hidden': ariaHidden(),
+              'aria-label': props.title || undefined,
               ...attrs,
               xmlns: 'http://www.w3.org/2000/svg',
               class: classNames,
               role: 'img',
             },
-            h('use', { href: props.use }),
+            props.title
+              ? [h('title', props.title), h('use', { href: props.use })]
+              : h('use', { href: props.use }),
           )
         : h('svg', {
+            'aria-hidden': ariaHidden(),
+            'aria-label': props.title || undefined,
             ...attrs,
             xmlns: 'http://www.w3.org/2000/svg',
             class: classNames,
             viewBox: viewBox,
-            innerHTML: `${titleCode}${iconCode.value}`,
+            innerHTML: `${titleCode.value}${iconCode.value}`,
             role: 'img',
           })
   },
