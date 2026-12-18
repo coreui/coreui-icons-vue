@@ -1,4 +1,4 @@
-import { cloneVNode, defineComponent } from 'vue'
+import { cloneVNode, defineComponent, h } from 'vue'
 
 const CIconSvg = defineComponent({
   name: 'CIconSvg',
@@ -35,7 +35,7 @@ const CIconSvg = defineComponent({
       },
     },
     /**
-     * Title tag content.
+     * Title tag content, also set as the svg's `aria-label` unless the svg has its own. An svg named by no `title`, `aria-label` or `aria-labelledby`, on the component or on the svg, gets `aria-hidden="true"`; an `aria-hidden` you pass on either wins.
      */
     title: String,
     /**
@@ -46,9 +46,17 @@ const CIconSvg = defineComponent({
   setup(props, { attrs, slots }) {
     return () =>
       slots.default &&
-      slots.default().map((slot) =>
-        cloneVNode(slot, {
-          'aria-hidden': true,
+      slots.default().map((slot) => {
+        const own = slot.props || {}
+        const named =
+          props.title ||
+          attrs['aria-label'] ||
+          attrs['aria-labelledby'] ||
+          own['aria-label'] ||
+          own['aria-labelledby']
+        const vnode = cloneVNode(slot, {
+          ...(!named && own['aria-hidden'] === undefined && { 'aria-hidden': true }),
+          ...(props.title && !own['aria-label'] && { 'aria-label': props.title }),
           class: [
             props.customClassName || [
               'icon',
@@ -64,8 +72,14 @@ const CIconSvg = defineComponent({
           role: 'img',
           width: props.width,
           ...attrs,
-        }),
-      )
+        })
+
+        if (props.title && Array.isArray(vnode.children)) {
+          vnode.children = [h('title', props.title), ...vnode.children]
+        }
+
+        return vnode
+      })
   },
 })
 export { CIconSvg }
